@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>太阳休假日 · SUN ON HOLIDAY · 日潮版</title><link rel="icon" href="data:,"><link rel="preload" as="image" href="./p/0.webp"><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#f8ecd7;color:white;font:14px system-ui;touch-action:none;user-select:none}#scene{display:block;width:100vw;height:100dvh}#load{position:fixed;inset:0;background:#fff5e4;color:#8a532e;text-align:center;padding-top:40vh;z-index:10;letter-spacing:3px}#load:before{content:'';display:block;background:radial-gradient(at 35% 25%,#ffdf9a,#ed8f4b);margin:0 auto 28px;width:72px;height:72px;border-radius:50%;animation:pulse 2s alternate infinite}@keyframes pulse{to{box-shadow:0 0 55px #ffb650;transform:scale(1.1)}}
+#ui,.chrome{position:fixed;inset:0;pointer-events:none;transition:opacity .6s}.chrome{background:linear-gradient(#23150455,transparent 21%,transparent 76%,#1f100657)}.fade .chrome,.off{opacity:0}.fade .chrome *,.off *{pointer-events:none!important}button,select,#panel,#joy,input,#map{pointer-events:auto}header,nav,footer,#panel,#map,#tip,#joy{position:absolute}header{top:30px;left:36px;text-shadow:0 1px 8px #513c23}header b{display:block;font:22px Georgia;letter-spacing:.17em}header span{font-size:12px;letter-spacing:.38em;line-height:2.4}nav,footer,#panel,#map,#tip,#exit,#joy{background:#28231968;backdrop-filter:blur(18px);border:1px solid #ffe6b06b;border-radius:30px;box-shadow:0 5px 20px #2820000f}nav,footer{display:flex;align-items:center;padding:5px}nav{right:30px;top:28px}button,select{font:inherit;color:inherit;background:none;border:none;border-radius:25px;padding:10px 14px;cursor:pointer}button:hover,button.active,select:hover{background:#fff3dc;color:#684b29}option{color:#40382b;background:#fff7ea}footer{left:30px;bottom:32px}#map{width:161px;height:139px;bottom:30px;right:30px;border-radius:22px}#tip{left:50%;bottom:106px;transform:translateX(-50%);padding:10px 19px;white-space:nowrap;font-size:13px;transition:.45s}#panel{bottom:98px;left:30px;max-width:min(90vw,350px);padding:20px;border-radius:20px;line-height:1.9;background:#292419b8}#panel button{background:#ffffff23;margin:5px 4px 0 0}#panel input{vertical-align:middle;accent-color:#ffcf80}#exit{position:absolute;bottom:29px;left:50%;transform:translateX(-50%)}#joy{display:none;bottom:96px;left:19px;width:92px;height:92px;border-radius:50%;touch-action:none}#nub{width:36px;height:36px;margin:27px;background:#fff8e4b5;border-radius:50%}
+@media(pointer:coarse),(max-width:760px){#joy{display:block}header{left:15px;top:13px}header b{font-size:14px}header span{font-size:10px}nav{right:10px;top:65px}nav,footer{max-width:98vw;font-size:12px;padding:3px}footer{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:15px}button,select{padding:9px 7px}#map{width:103px;height:89px;bottom:92px;right:12px}#tip{bottom:205px;font-size:11px}#panel{left:5%;bottom:68px}#exit{bottom:16px}}@media(max-height:540px){nav{top:10px}header b{font-size:11px}#tip{bottom:66px}#joy,#map{bottom:66px}#panel{bottom:52px;padding:10px;font-size:12px}}
+</style><!--The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--><body><canvas id="scene"></canvas><div id="load">SUN ON HOLIDAY · <span id="pct">0%</span></div><div id="ui"><section class="chrome"><header><b>SUN ON HOLIDAY</b><span>太阳休假日　2.0</span></header><nav><select id="theme" aria-label="海岛场景"><option>晴岛初阳</option><option>翡翠潜境</option><option>金潮落日</option><option>月湾星海</option><option>浮光鲸梦</option></select><button id="audio">声景</button><button id="tour">重播导览</button><select id="quality" aria-label="画质"><option>流畅</option><option selected>高清</option><option>极致</option></select><button id="full">全屏</button><button id="hide">净屏</button></nav><footer id="nav"></footer><canvas id="map" width="322" height="278"></canvas><div id="tip">拖动环视 · 点击地面前往 · 轻触太阳或躺椅</div><div id="joy"><div id="nub"></div></div></section><div id="panel" hidden></div><button id="exit" hidden>返回漫游</button></div><style>
+[hidden]{display:none!important}
+#load{display:none!important}#scene,#ui{visibility:hidden}
+.real #scene,.real #ui{visibility:visible}
+#still{position:fixed;inset:0;overflow:hidden;background:#322a23;display:grid;place-items:center}
+#still img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0}
+#still img:first-child{opacity:1}
+#still{background:#292621 url("./p/0.webp") no-repeat center /contain;pointer-events:none;z-index:4}
+#still img{visibility:hidden}
+#still img:first-child{visibility:visible}
+#still:after{content:"";position:absolute;inset:0;pointer-events:none}
+#scene{touch-action:none}
+body{background:#292621}
+@media(orientation:portrait){#still:after{content:"太阳休假日　2.0　 /　 日潮";inset:15% 0 auto;text-align:center;letter-spacing:3px;color:#f5e4c9;font:15px system-ui}}
+
+#control{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border-radius:30px;background:#201a14e6;color:#fffaee;padding:6px 10px;white-space:nowrap;border:1px solid #fff3;max-width:96vw;font-size:13px;transition:opacity .4s;z-index:20}
+#control button{padding:8px 12px;line-height:1.3}
+#control input{accent-color:#ffd499;width:min(23vw,294px);min-width:45px;cursor:pointer;margin:0}
+#control time{font-variant-numeric:tabular-nums;font-size:12px}
+#control.away{opacity:0;pointer-events:none}#control.away *{pointer-events:none}#control:focus-within{opacity:1}
+#control #change{color:#ffd499}#control #change:hover{color:#453325}
+#notice{position:fixed;top:max(15px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:white;white-space:nowrap;font:13px system-ui;background:#271d15bb;border-radius:30px;padding:9px 16px;z-index:21}
+@media(max-width:580px){#control{gap:6px;padding:6px;font-size:12px}#control input{width:24vw}#control button{padding:8px 6px}#total{display:none}}
+@media(max-width:385px){#control input{width:19vw}}
+@media(max-height:480px){#control{bottom:7px}}
+</style>
+<div id="still" aria-label="太阳休假日 · 90 秒导览"><img alt="" data-url="./p/0.webp" src="./p/0.webp" fetchpriority="high"><img alt="" data-url="./p/5.webp" ><img alt="" data-url="./p/10.webp" ><img alt="" data-url="./p/13.webp" ><img alt="" data-url="./p/16.webp" ><img alt="" data-url="./p/19.webp" ><img alt="" data-url="./p/22.webp" ><img alt="" data-url="./p/24.webp" ><img alt="" data-url="./p/27.webp" ><img alt="" data-url="./p/29.webp" ><img alt="" data-url="./p/32.5.webp" ><img alt="" data-url="./p/37.5.webp" ><img alt="" data-url="./p/41.webp" ><img alt="" data-url="./p/44.webp" ><img alt="" data-url="./p/48.webp" ><img alt="" data-url="./p/51.webp" ><img alt="" data-url="./p/55.webp" ><img alt="" data-url="./p/58.webp" ><img alt="" data-url="./p/61.webp" ><img alt="" data-url="./p/65.webp" ><img alt="" data-url="./p/69.webp" ><img alt="" data-url="./p/73.webp" ><img alt="" data-url="./p/76.webp" ><img alt="" data-url="./p/80.webp" ><img alt="" data-url="./p/83.webp" ><img alt="" data-url="./p/86.webp" ><img alt="" data-url="./p/90.webp" ></div>
+<div role="status" id="notice" hidden></div>
+<div id="control" hidden>
+<button id="play">暂停</button><time><span id="stamp">0:00</span><span id="total"> / 1:30</span></time>
+<input type="range" min="0" max="90" step=".1" value="0" id="seek" aria-label="导览进度">
+<button id="change">3D 漫游</button>
+<button id="enlarge">全屏</button>
+</div>
+<noscript><style>#notice{display:block}</style><div style="position:fixed;bottom:5%;z-index:30;text-align:center;width:100%">请开启 JavaScript 以播放导览</div></noscript>
+<script>
+(function(){
+ var el=function(id){return document.getElementById(id)},still=el("still"),imgs=still.children,bar=el('control'),notice=el('notice'),play=el('play'),seek=el('seek'),change=el('change'),scene=el('scene');
+ var marks=[0, 2.5, 7.5, 11.5, 14.5, 17.5, 20.5, 23.0, 25.5, 28.0, 30.75, 35.0, 39.25, 42.5, 46.0, 49.5, 53.0, 56.5, 59.5, 63.0, 67.0, 71.0, 74.5, 78.0, 81.5, 84.5, 88.0], paused=false,at=0,base=performance.now(),old=-1,idle,notifyID,real=false,loading=false,broken=false,usable=false,slow=false,timeout,api=null,frames=0,forced=false;
+ var loaded=[],pending=[],attempts=[],show3D=false,scriptPending=false;
+ function prepare(i){
+  if(i>=imgs.length||pending[i]||loaded[i])return;
+  var im=imgs[i];pending[i]=true;
+  function done(){loaded[i]=true;if(!real)update(at)}
+  function error(){attempts[i]=(attempts[i]||0)+1;if(attempts[i]<3)setTimeout(function(){pending[i]=false;prepare(i)},1400)}
+  im.onerror=error;
+  im.onload=function(){if(im.decode)im.decode().then(done,function(){if(im.naturalWidth)done();else error()});else done()};
+  if(!im.src||attempts[i])im.src=im.dataset.url;
+  else if(im.complete&&im.naturalWidth)im.onload()
+ }
+ function say(s,ms){clearTimeout(notifyID);notice.textContent=s;notice.hidden=!s;if(ms)notifyID=setTimeout(function(){notice.hidden=true},ms)}
+ function show(){bar.classList.remove('away');clearTimeout(idle);if(!paused&&!loading&&at<90)idle=setTimeout(function(){bar.classList.add('away')},3300)}
+ function update(t){
+  at=Math.max(0,Math.min(90,t));var j=0;
+  if(!real){
+   while(j<marks.length-1&&at>=marks[j+1]+.4)j++;
+   var next=j+1,alpha=next<marks.length?Math.max(0,Math.min(1,(at-marks[next]+.4)/.8)):0;
+   if(next<imgs.length)prepare(next);
+   if(next+1<imgs.length)prepare(next+1);
+   prepare(j);
+   if(loaded[j]){
+    if(old!==j||still.hidden){
+     imgs[j].style.opacity='1';imgs[j].style.visibility='visible';
+     for(var i=0;i<imgs.length;i++)if(i!==j){imgs[i].style.visibility='hidden';imgs[i].style.opacity='0'}
+     old=j;
+    }
+    if(loaded[next]){imgs[next].style.visibility=alpha>0?'visible':'hidden';imgs[next].style.opacity=alpha}
+    still.hidden=false;
+   }
+  }
+  if(Math.abs(+seek.value-at)>.04)seek.value=at;
+  var sec=Math.floor(at),text=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);
+  if(el('stamp').textContent!==text)el('stamp').textContent=text
+ }
+ function setpause(p){paused=p;base=performance.now()-at*1000;play.textContent=at>=90?'重播':p?'播放':'暂停';show()}
+ function loop(){if(!real&&!paused&&!document.hidden){if(old<0)base=performance.now();update((performance.now()-base)/1000);if(at>=90)setpause(true)}requestAnimationFrame(loop)}
+ function switchLite(msg){
+  clearTimeout(timeout);loading=false;real=false;document.body.classList.remove('real');show3D=false;still.hidden=false;bar.hidden=false;
+  change.hidden=broken||!usable;change.textContent='3D 漫游';old=-1;update(at);setpause(paused);say(msg,3900);if(api)api.sleep()
+ }
+ function fail(){if(!real&&!loading)return;broken=true;switchLite('已切换至兼容导览')}
+ function to3d(enter){
+  if(!usable||broken||loading)return;
+  forced=enter;loading=true;show();say('正在准备 3D 漫游…');change.hidden=false;change.textContent='兼容播放';
+  timeout=setTimeout(function(){if(loading)fail()},14000);
+  if(api){mount(api);return}
+  function start(){if(!loading||broken)return;try{window.runTour()}catch(e){console.warn(e);fail()}}
+  if(window.runTour)start();
+  else if(!scriptPending){
+    scriptPending=true;
+    var tag=document.createElement("script");tag.src="./scene.js";tag.onload=start;tag.onerror=fail;document.head.appendChild(tag)
+  }
+ }
+ function mount(a){
+  api=a;if(!loading||broken){api.sleep();return}
+  loading=false;clearTimeout(timeout);real=true;show3D=false;document.body.classList.add('real');change.textContent='兼容播放';say('');
+  if(forced){bar.hidden=true;api.walk()}else{api.goto(at);show()}
+  api.resume()
+ }
+ window.bridge={mount:mount,fail:fail,active:function(){return real},hold:function(){return document.hidden||paused},frame:function(t,film){
+  if(!real)return;
+  if(!show3D){show3D=true;requestAnimationFrame(function(){if(real&&show3D)still.hidden=true})}
+  if(film&&bar.hidden){paused=false;bar.hidden=false;play.textContent='暂停';show()}
+  if(!film){bar.hidden=true;return}
+  update(t);frames++;var k=0;while(k<marks.length-1&&t>=marks[k+1])k++;prepare(k);prepare(k+1)
+ }};
+ function seekTo(t){update(t);if(real)api.goto(at);setpause(paused)}
+ play.onclick=function(){if(at>=90){seekTo(0);setpause(false)}else setpause(!paused);play.blur()};
+ seek.oninput=function(){seekTo(+seek.value)};
+ change.onclick=function(){if(real||loading){if(loading)broken=true;switchLite('兼容导览 · 原场景分镜')}else{to3d(true)}change.blur()};
+ el('enlarge').onclick=function(){try{var d=document,root=d.documentElement,ret=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(root.requestFullscreen||root.webkitRequestFullscreen).call(root);if(ret&&ret.catch)ret.catch(function(){say('当前窗口不支持全屏',2500)})}catch(e){say('当前窗口不支持全屏',2500)}};
+ var fs=function(){el('enlarge').textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'退出全屏':'全屏'};
+ document.addEventListener('fullscreenchange',fs);document.addEventListener('webkitfullscreenchange',fs);
+ if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)el('enlarge').hidden=true;
+ document.addEventListener('visibilitychange',function(){base=performance.now()-at*1000;if(api)api.clock()});
+ document.addEventListener('keydown',function(e){if(!real||!bar.hidden){if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play.click()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seekTo(at+(e.key==='ArrowLeft'?-5:5))}if(!real||e.code==='Space'||e.key.indexOf('Arrow')===0)e.stopImmediatePropagation();show()}},true);
+ document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show,true);bar.addEventListener('focusin',show);
+ scene.addEventListener('webglcontextlost',function(e){e.preventDefault();fail()});
+ window.addEventListener('error',function(e){if((loading||real)&&e.error)fail()});
+ window.addEventListener('unhandledrejection',function(){if(loading||real)fail()});
+ bar.hidden=false;prepare(0);update(0);show();loop();
+ try{
+  var gl=scene.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});
+  if(gl){
+   var dbg=gl.getExtension('WEBGL_debug_renderer_info');
+   slow=/swiftshader|llvmpipe|software rasterizer|softpipe/i.test(dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
+   usable=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'))&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096
+  }
+ }catch(e){}
+ change.hidden=!usable;
+ if(!usable||((slow||matchMedia('(pointer: coarse)').matches)&&location.hash!=='#tour')||location.hash==='#lite'){say('兼容导览 · 原场景分镜',3200)}
+ else setTimeout(function(){if(!real&&!loading&&!broken&&!paused)to3d(false)},110)
+})();
+</script>
+</body></html>
